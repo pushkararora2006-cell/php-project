@@ -1,101 +1,92 @@
-# Student Grievance Portal System
+Student Grievance Portal (No Authentication)
 
-Simple Laravel (Blade) app for students to submit/track grievances, with an admin dashboard to manage status and respond.
+This project is a simple web-based grievance management system built using PHP and MySQL. It allows students to submit complaints and track their status using a unique tracking ID, without requiring login or registration.
 
-## Features
+---
 
-- Student register/login (includes **Roll Number**)
-- Submit grievance: category + description + optional attachment (JPG/PNG/PDF)
-- Student tracking: status + admin response
-- Admin dashboard: filter, update status, respond
+Features
 
-## Quick start (SQLite — easiest)
+- Submit grievances without creating an account
+- Automatic generation of a unique tracking ID for each complaint
+- Track complaint status using the tracking ID
+- Admin panel for viewing and managing grievances
+- Status updates (Pending, In Progress, Resolved)
+- Optional file upload support
+- Clean and straightforward interface
 
-```bash
-composer install
-npm install
-npm run build
-php artisan storage:link
-php artisan migrate --seed
-php artisan serve
-```
+---
 
-Open the app at `http://127.0.0.1:8000`.
+Tech Stack
 
-### Seeded accounts
+- Backend: PHP (Core PHP)
+- Database: MySQL
+- Frontend: HTML, CSS, JavaScript
+- Server: Apache
 
-- **Admin**
-  - Email: `admin@example.com`
-  - Password: `admin1234`
-- **Student**
-  - Email: `student@example.com`
-  - Password: `student1234`
+---
 
-## Using MySQL (XAMPP)
+System Overview
 
-1. Start **Apache** + **MySQL** in XAMPP
-2. Create a DB (example: `grievance_portal`)
-3. Update `.env`:
-  - `DB_CONNECTION=mysql`
-  - `DB_HOST=127.0.0.1`
-  - `DB_PORT=3306`
-  - `DB_DATABASE=grievance_portal`
-  - `DB_USERNAME=root`
-  - `DB_PASSWORD=`
-4. Run:
+Student
 
-```bash
-php artisan migrate --seed
-php artisan serve
-```
+- Submits a grievance with required details
+- Receives a unique tracking ID
+- Uses the tracking ID to check status and responses
 
-## About Laravel
+Admin
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Views all submitted grievances
+- Updates complaint status
+- Adds responses to grievances
+- Monitors overall activity
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Database Schema
 
-## Learning Laravel
+Grievances Table
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Field| Type
+id| INT (PK)
+tracking_id| VARCHAR
+name| VARCHAR
+email| VARCHAR
+category| VARCHAR
+description| TEXT
+file| VARCHAR
+status| VARCHAR
+admin_response| TEXT
+created_at| TIMESTAMP
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+Security Considerations
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Validate all inputs to prevent SQL injection and XSS
+- Use prepared statements for database queries
+- Restrict file uploads by type and size
+- Ensure tracking IDs are unique and difficult to guess
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Limitations
 
-## Contributing
+- No authentication system
+- No ownership verification of grievances
+- No notification system
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+Future Enhancements
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Add user authentication
+- Introduce email or SMS notifications
+- Implement OTP-based tracking
+- Add department-wise grievance routing
+- Provide analytics and reporting features
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+License
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is intended for academic and educational use.
