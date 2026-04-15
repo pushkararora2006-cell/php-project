@@ -3,12 +3,14 @@
 Simple Laravel (Blade) app for students to submit/track grievances, with an admin dashboard to manage status and respond.
 
 ## Features
+
 - Student register/login (includes **Roll Number**)
 - Submit grievance: category + description + optional attachment (JPG/PNG/PDF)
 - Student tracking: status + admin response
 - Admin dashboard: filter, update status, respond
 
 ## Quick start (SQLite — easiest)
+
 ```bash
 composer install
 npm install
@@ -21,6 +23,7 @@ php artisan serve
 Open the app at `http://127.0.0.1:8000`.
 
 ### Seeded accounts
+
 - **Admin**
   - Email: `admin@example.com`
   - Password: `admin1234`
@@ -29,30 +32,22 @@ Open the app at `http://127.0.0.1:8000`.
   - Password: `student1234`
 
 ## Using MySQL (XAMPP)
+
 1. Start **Apache** + **MySQL** in XAMPP
 2. Create a DB (example: `grievance_portal`)
 3. Update `.env`:
-   - `DB_CONNECTION=mysql`
-   - `DB_HOST=127.0.0.1`
-   - `DB_PORT=3306`
-   - `DB_DATABASE=grievance_portal`
-   - `DB_USERNAME=root`
-   - `DB_PASSWORD=`
+  - `DB_CONNECTION=mysql`
+  - `DB_HOST=127.0.0.1`
+  - `DB_PORT=3306`
+  - `DB_DATABASE=grievance_portal`
+  - `DB_USERNAME=root`
+  - `DB_PASSWORD=`
 4. Run:
 
 ```bash
 php artisan migrate --seed
 php artisan serve
 ```
-
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
 
 ## About Laravel
 
